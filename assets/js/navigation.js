@@ -153,6 +153,7 @@ export function initNavigation(reducedMotion) {
   const menu = document.getElementById('menu-toggle');
   const progress = document.getElementById('scroll-progress-fill');
   const sections = [...main.querySelectorAll('section[id]')];
+  const languages = document.querySelectorAll('.language a');
   const links = new Map([...nav.querySelectorAll('a')].map(link => [link.hash.slice(1), link]));
   const mobile = window.matchMedia('(max-width: 999px)');
   let headerHeight = 0;
@@ -177,6 +178,10 @@ export function initNavigation(reducedMotion) {
       activeLink?.removeAttribute('aria-current');
       link?.setAttribute('aria-current', 'location');
       activeLink = link;
+      // Preserve the visible section even when it was reached by scrolling.
+      for (const language of languages) {
+        language.hash = section.id === 'home' ? '' : section.id;
+      }
     }
 
     const range = root.scrollHeight - root.clientHeight;

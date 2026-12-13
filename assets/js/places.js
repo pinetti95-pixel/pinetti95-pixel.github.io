@@ -20,7 +20,7 @@ const places = [
   {
     name: { it: "Leiden", en: "Leiden" },
     latitude: 52.16, longitude: 4.49,
-    types: ["study", "research", "work"], period: "2026",
+    types: ["study", "research", "work"], period: "2025–2026",
     description: {
       it: "Visiting PhD student presso Leiden University, formazione in R e collaborazione scientifica.",
       en: "Visiting PhD student at Leiden University, R training and research collaboration."
@@ -121,8 +121,8 @@ const places = [
     latitude: 37.18, longitude: -3.6,
     types: ["conference"], period: "2026",
     description: {
-      it: "Contributo al congresso AITANA su EMA, benessere, solitudine e appartenenza scolastica.",
-      en: "Contribution to the AITANA congress on EMA, well-being, loneliness and school belonging."
+      it: "Due contributi al congresso AITANA, sul benessere a scuola e sulle esperienze di apprendimento dei giovani neurodivergenti.",
+      en: "Two contributions to the AITANA Congress on well-being at school and learning experiences of neurodivergent young people."
     }
   },
 ];
@@ -263,5 +263,4 @@ export function initPlaces() {
   });
 
   render();
-  return render;
 }

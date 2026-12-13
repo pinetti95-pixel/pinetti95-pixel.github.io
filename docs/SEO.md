@@ -1,4 +1,19 @@
-# Audit e manutenzione SEO — 27 novembre 2026
+# Sito bilingue di Simone Pinetti
+
+## Aggiornamenti del 13 dicembre 2026
+
+Il sito pubblica due pagine statiche, `/` e `/en/`, con collegamenti di lingua reciproci, URL canonici distinti e sitemap condivisa. La sezione attiva viene mantenuta passando da una lingua all’altra. Il sito usa la stessa foto, la stessa mappa e gli stessi fogli di stile in entrambe le versioni.
+
+- Modificare i testi italiani in `index.html`. Scrivere le traduzioni in `data-en` sugli elementi che contengono solo testo. Per gli attributi, usare `data-alt-en`, `data-label-en`, `data-href-en` e `data-content-en`. I nomi propri comuni alle due lingue non richiedono traduzione.
+- Eseguire `python3 _tools/render.py` con Python 3 e lxml prima di salvare il commit. Lo script aggiorna gli hash CSP del blocco JSON-LD e genera `en/index.html`. Includere entrambe le pagine nel commit. La pubblicazione su GitHub Pages non necessita di un processo di compilazione.
+- Aggiornare le due versioni del CV in `assets/cv/` insieme alla data mostrata nella pagina. I dati della mappa sono in `assets/js/places.js`.
+- I tre aggiornamenti in evidenza e l’archivio rimandano ai post originali. I badge rimandano alle credenziali pubbliche e al profilo Open Badge Passport. I servizi esterni vengono aperti solo su richiesta.
+- L’identificativo ORCID è confermato dalla [nota sugli autori di Bisagno et al. (2025)](https://iris.unimore.it/retrieve/d47728fd-533f-4531-b30c-a7d578e89b67/39572-Full%20article-76815-1-10-20250918.pdf#page=17). I contributi AITANA sono documentati nel [volume degli abstract](https://2026.aitanacongress.com/wp-content/uploads/aitana-congress-book-abstracts.pdf#page=37).
+- Per controllare una modifica, verificare gli URL di entrambe le lingue, la posizione del menu, la sequenza dei rimandi tra pannelli, i PDF e i collegamenti esterni interessati.
+
+---
+
+# Storico della revisione del 27 novembre 2026
 
 ## Stato verificato
 
@@ -28,11 +43,6 @@
 - Nessun test effettuato su Safari/iPhone. Nessun audit Lighthouse/PSI o misurazione affidabile di LCP, CLS e INP eseguito in questa sessione. Nessun dato CrUX/Search Console acquisito: non sono dichiarati punteggi né miglioramenti quantitativi.
 - Controllati collegamenti interni e risorse locali; non certificato lo stato di tutti i siti esterni/DOI. Non modificati i riferimenti bibliografici.
 - Verificare la sintassi con il Rich Results Test sulla homepage pubblicata. La validazione locale del JSON non equivale all'idoneità a risultati avanzati Google. Nessuna garanzia di indicizzazione, prima posizione o Knowledge Panel.
-
-## Multilingue: proposta successiva, non implementata
-
-Il selettore attuale mantiene un unico URL. Google può leggere l'italiano statico, ma non dispone di una pagina inglese autonoma: non basta che il testo EN sia negli attributi data-en.
-Proposta: mantenere / in italiano e creare /en/ con HTML inglese prerenderizzato, asset condivisi, link di lingua che conservano la sezione, canonical autoreferenziali e hreflang reciproci it/en/x-default. Generare entrambe le pagine da un'unica fonte per evitare divergenze. Solo dopo la pubblicazione effettiva aggiungere /en/ alla sitemap. Questa modifica architetturale richiede una decisione separata; il selettore attuale è conservato.
 
 ## Search Console — operazioni del proprietario
 

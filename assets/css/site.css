@@ -97,8 +97,14 @@ button {
 
 .btn {
   border: 1px solid var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  text-decoration: none;
+  text-align: center;
   background: var(--paper);
-  padding: 10px 15px;
   font-size: .83rem;
   line-height: 1.4;
   font-weight: 650;
@@ -112,6 +118,18 @@ button {
   font-size: .87rem;
   font-weight: 650;
 }
+
+.hero-actions, .cv-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.hero-actions { margin-top: 24px; }
+.cv-actions { gap: 12px 20px; font-size: .88rem; }
+.hero h1 .honorific:empty { display: none; }
+.hero-main, .entry > div { min-width: 0; }
+.entry :is(h3, p), .news-archive a, .badge-course a { overflow-wrap: anywhere; }
 
 /* Sidebar and reading progress */
 .top {
@@ -179,7 +197,10 @@ button {
   padding-top: 10px;
 }
 
-.language button {
+.language a {
+  display: inline-block;
+  text-decoration: none;
+  text-align: center;
   min-width: 28px;
   padding: 7px 6px;
   border: 0;
@@ -188,7 +209,7 @@ button {
   font-weight: 550;
 }
 
-.language button[aria-pressed="true"] {
+.language a[aria-current="page"] {
   border-bottom: 2px solid var(--ink);
   font-weight: 750;
 }
@@ -450,6 +471,15 @@ main section[id] {
 }
 
 /* Profile, research, publications, teaching and contact details */
+.project-output, .entry .text-link, .badge-course > .text-link {
+  display: inline-block;
+  margin-top: 10px;
+  padding-bottom: 4px;
+  font-size: .88rem;
+  font-weight: 650;
+}
+.entry[id] { scroll-margin-top: 8px; }
+
 .cols {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(190px, 1fr);
@@ -651,23 +681,6 @@ main section[id] {
   overflow-wrap: anywhere;
 }
 
-/* Original embeds and the gallery reserved for scientific posters */
-.news-board {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 16px;
-}
-
-.social-post {
-  min-width: 0;
-}
-
-.news-board[data-masonry] {
-  grid-auto-rows: 1px;
-  row-gap: 0;
-}
-
 .hero h1 .honorific {
   display: block;
   margin-bottom: .35em;
@@ -676,95 +689,35 @@ main section[id] {
   letter-spacing: -.015em;
 }
 
-.embed-slot iframe, .credential-frame iframe {
-  display: block;
-  width: 100%;
-  border: 0;
-  background: var(--paper);
+/* LinkedIn and digital credentials use regular links, including without JS. */
+#linkedin .entry p { margin-top: 5px; }
+.news-archive { border-block: 1px solid var(--line); }
+.news-archive summary {
+  padding: 16px 0;
+  font-size: .94rem;
+  font-weight: 650;
+  cursor: pointer;
 }
-
-.embed-slot iframe {
-  height: 740px;
-  border-radius: 8px;
+.news-archive ul, .badge-course ul {
+  margin: 0;
+  padding: 0 0 14px 18px;
 }
-
-
-/* Preserve the heights supplied by LinkedIn for each original embed. */
-#linkedin-feed iframe[height="943"] {
-  height: 943px;
+.news-archive ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  column-gap: 32px;
 }
-
-#linkedin-feed iframe[height="649"] {
-  height: 649px;
+.news-archive a, .badge-course li a { display: inline-block; padding-block: 8px; }
+.badge-course {
+  margin: 28px 0 22px;
+  padding: 26px 0 6px;
+  border-block: 1px solid var(--line);
 }
+.badge-course h3 { margin: 10px 0 6px; font-size: 1.18rem; }
+.badge-course p { max-width: 72ch; }
+.badge-course ul { margin-top: 12px; }
 
-#linkedin-feed iframe[height="1300"] {
-  height: 1300px;
-}
-
-#linkedin-feed iframe[height="838"] {
-  height: 838px;
-}
-
-#linkedin-feed iframe[height="691"] {
-  height: 691px;
-}
-
-#linkedin-feed iframe[height="1072"] {
-  height: 1072px;
-}
-
-#linkedin-feed iframe[height="1639"] {
-  height: 1639px;
-}
-
-#linkedin-feed iframe[height="964"] {
-  height: 964px;
-}
-
-#linkedin-feed iframe[height="1075"] {
-  height: 1075px;
-}
-
-#linkedin-feed iframe[height="985"] {
-  height: 985px;
-}
-
-.linkedin-controls {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 22px;
-}
-
-#load-linkedin[aria-expanded="true"] .when-collapsed, #load-linkedin[aria-expanded="false"] .when-expanded {
-  display: none;
-}
-
-.credential-profile-intro {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.credential-profile-intro .intro {
-  flex: 1 1 360px;
-}
-
-.credential-frame {
-  width: 100%;
-  margin-top: 24px;
-  overflow: hidden;
-  border: 1px solid #dedede;
-  border-radius: 8px;
-  background: var(--paper);
-}
-
-.credential-frame iframe {
-  height: 560px;
-}
-
+/* Scientific posters */
 .poster-gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
@@ -920,7 +873,7 @@ main section[id] {
   white-space: nowrap;
 }
 
-html:not(.js) :is(.language, .linkedin-controls, .map-controls, .place-list, .scroll-progress) {
+html:not(.js) :is(.map-controls, .place-list, .scroll-progress) {
   display: none;
 }
 
@@ -1017,7 +970,7 @@ html:not(.js) :is(.language, .linkedin-controls, .map-controls, .place-list, .sc
 }
 
 @media (max-width: 740px) {
-  .project-grid, .teaching, .news-board, .entry, .publication {
+  .project-grid, .teaching, .entry, .publication {
     grid-template-columns: 1fr;
   }
   .entry, .publication {
@@ -1026,12 +979,6 @@ html:not(.js) :is(.language, .linkedin-controls, .map-controls, .place-list, .sc
   .hero .rotating-role {
     margin-top: 16px;
     font-size: clamp(1.65rem, 5.9vw, 2.5rem);
-  }
-  .embed-slot iframe {
-    height: 760px;
-  }
-  .credential-frame iframe {
-    height: 650px;
   }
   .contact {
     padding: 20px;
@@ -1047,6 +994,9 @@ html:not(.js) :is(.language, .linkedin-controls, .map-controls, .place-list, .sc
     gap: 30px;
     padding-block: 38px 25px;
   }
+  .hero-actions { gap: 8px; margin-top: 20px; }
+  .hero-actions .btn { flex: auto; padding: 9px 10px; }
+  .hero-portrait { max-width: min(76vw, 320px); }
   .hero h1 {
     max-width: 100%;
     font-size: clamp(3rem, 12vw, 4.6rem);
@@ -1084,6 +1034,11 @@ html:not(.js) :is(.language, .linkedin-controls, .map-controls, .place-list, .sc
   .place-list button small {
     display: none;
   }
+}
+
+@media (max-width: 365px) {
+  .bar { padding-inline: 10px; gap: 4px; }
+  .hero-actions .primary { flex-basis: 100%; }
 }
 
 /* Movement is opt-in for visitors who allow motion. */
@@ -1155,7 +1110,7 @@ html:not(.js) :is(.language, .linkedin-controls, .map-controls, .place-list, .sc
     transform-origin: left;
     animation: rule-grow .9s .4s ease both;
   }
-  .hero .lead {
+  .hero .lead, .hero-actions {
     animation: lead-in .85s .45s ease both;
   }
   .hero-portrait {
@@ -1171,7 +1126,7 @@ html:not(.js) :is(.language, .linkedin-controls, .map-controls, .place-list, .sc
     transform-origin: left;
     animation: rule-grow .7s .12s var(--motion-ease) both;
   }
-  :is(.project, .teaching article, .social-post).motion-enter:nth-child(even) {
+  :is(.project, .teaching article).motion-enter:nth-child(even) {
     animation-delay: .1s;
   }
   .nav a {
@@ -1220,7 +1175,7 @@ html:not(.js) :is(.language, .linkedin-controls, .map-controls, .place-list, .sc
   body {
     font-size: 11pt;
   }
-  .top, .footer, .panel-foot, .scroll-progress, .linkedin-controls, .embed-slot, .map-controls, .place-list {
+  .top, .footer, .panel-foot, .scroll-progress, .hero-actions, .cv-actions, .map-controls, .place-list {
     display: none;
   }
   main {

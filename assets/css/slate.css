@@ -15,8 +15,8 @@ main {background:#dde1db}
 .brand {text-align:left;font-size:1rem}
 .nav a {border-radius:0}
 .nav a:hover,.nav a[aria-current="location"] {background:#182c40;color:#ecf2ec;border-left-color:#96e6ed}
-.language button {font-family:"Courier New",monospace}
-.language button[aria-pressed="true"] {border-bottom-color:#253843}
+.language a {font-family:"Courier New",monospace}
+.language a[aria-current="page"] {border-bottom-color:#253843}
 .scroll-progress {background:#a5afad}
 #scroll-progress-fill {background:#20394d}
 main > .wrap {padding:16px 16px 0}
@@ -27,16 +27,29 @@ main > .wrap {padding:16px 16px 0}
 .hero .lead {color:#c4d2d8;font-size:1.15rem;line-height:1.4}
 .hero-rule {width:44px;height:3px;background:#96e6ed}
 .hero .role-fixed {color:#ecf2ec}
-.rotating-role .role-changing {color:#ce7138}
-.rotating-role .role-changing[data-role="Teacher"] {color:#c4a34e}
-.rotating-role .role-changing[data-role="Pedagogist"] {color:#a7453d}
-.rotating-role .role-changing[data-role="Researcher"] {color:#647f91}
+/* Dark and light panels need different contrast for the same role. */
+.hero .role-changing {color:#f0b37b}
+.hero .role-changing[data-role="Teacher"] {color:#d8b558}
+.hero .role-changing[data-role="Pedagogist"] {color:#f0ada4}
+.hero .role-changing[data-role="Researcher"] {color:#a9c8f1}
+.nav-role .role-changing {color:#914a20}
+.nav-role .role-changing[data-role="Teacher"] {color:#735902}
+.nav-role .role-changing[data-role="Pedagogist"] {color:#a7453d}
+.nav-role .role-changing[data-role="Researcher"] {color:#3e6076}
+.btn {border-radius:2px}
+.cv-actions .btn {background:var(--slate);color:var(--paper)}
+.cv-actions .btn:hover {background:#31546c}
+.hero-actions .btn {border-color:var(--cyan);background:transparent;color:var(--cyan)}
+.hero-actions .primary,.hero-actions .btn:hover {background:var(--cyan);color:var(--slate)}
+.hero-actions .primary:hover {background:var(--paper);border-color:var(--paper)}
+#home .hero-actions .btn:focus-visible {outline-color:var(--paper)}
+.project-output {color:var(--cyan)}
 .hero-portrait {padding:5px;border:1px solid #c4d2d8;background:#20394d;border-radius:2px}
 .hero-portrait img {border-radius:0}
 .section {background:#f0f1e9}
 #about,#research,#teaching,#places,#contact {background:#182c40;color:#ecf2ec;--line:#617787}
 #research,#teaching {background:#20394d}
-#cv,#linkedin,#publications,#conferences,#posters,#badges,#blog {background:#f0f1e9}
+#cv,#linkedin,#publications,#conferences,#posters,#badges {background:#f0f1e9}
 .section-head {margin-bottom:36px}
 .section-head::after {height:3px;width:42px;background:#9c8062}
 :is(#about,#research,#teaching,#places,#contact) .section-head::after {background:#96e6ed}
@@ -65,7 +78,6 @@ main > .wrap {padding:16px 16px 0}
 .education-row,.education-legend {border-color:#bdc6c2}
 .education-track {background-color:#f0f1e9;border-radius:2px}
 .education-bar {border-radius:2px}
-.credential-frame,.embed-slot iframe {border-radius:3px}
 .contact {background:#20394d;border:1px solid #617787;border-left:3px solid #96e6ed}
 #journey-map {border:5px solid #f0f1e9}
 .map-controls button {color:#ecf2ec;border-color:#82979f}
@@ -85,14 +97,20 @@ main > .wrap {padding:16px 16px 0}
 }
 @media (max-width:630px) {
   .section {padding:42px 16px 24px}
-  .hero .hero-inner {padding-top:65px;padding-inline:18px}
+  .hero .hero-inner {padding-top:36px;padding-inline:18px;gap:22px}
+  .hero-rule {margin-block:16px}
   .hero .lead {font-size:1.05rem}
   .hero h1 {font-size:clamp(2.8rem,11vw,4.6rem)}
   .hero .rotating-role {font-size:clamp(1.5rem,5.6vw,2rem)}
   #about .aside {padding:18px}
   .education-period {font-family:Arial,Helvetica,sans-serif}
 }
+@media (min-width: 631px) and (max-width: 1200px) {
+  .hero-actions .btn {padding-inline:10px}
+  .hero-actions {gap:8px}
+}
 @media print {
+  .project-output {color:var(--ink)}
   .hero,.section,#about,#research,#teaching,#places,#contact {background:white;color:#253843;border:0;outline:0;box-shadow:none}
   .project p,.teaching p {color:#253843}
 }
