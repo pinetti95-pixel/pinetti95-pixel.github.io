@@ -227,16 +227,23 @@ export function initNavigation(reducedMotion) {
   update();
   // A reload can restore a stale scroll offset instead of the URL fragment.
   // Keep the reading position within a long section and leave Back/Forward alone.
-  const target = document.querySelector('main section:target, main article:target');
-  if (target && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
-    window.addEventListener('pageshow', () => {
+  const fragment = window.location.hash;
+  const target = document.getElementById(fragment.slice(1));
+  if (target?.matches('main section, main article') &&
+      performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+    function alignFragment() {
+      if (window.location.hash !== fragment) return;
+      const { top, bottom } = target.getBoundingClientRect();
+      if (top > headerHeight + 16 || bottom <= headerHeight + 16) {
+        target.scrollIntoView({ block: 'start', behavior: 'instant' });
+        update();
+      }
+    }
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) return;
+      // Wait until native history restoration and scroll snapping have run.
       window.requestAnimationFrame(() => {
-        if (!target.matches(':target')) return;
-        const { top, bottom } = target.getBoundingClientRect();
-        if (top > headerHeight + 16 || bottom <= headerHeight + 16) {
-          target.scrollIntoView({ block: 'start', behavior: 'instant' });
-          update();
-        }
+        window.requestAnimationFrame(alignFragment);
       });
     }, { once: true });
   }

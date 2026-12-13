@@ -1,4 +1,4 @@
-import { initNavigation } from './navigation.js?v=20261213.2';
+import { initNavigation } from './navigation.js?v=20261213.3';
 import { initPlaces } from './places.js?v=20261213';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
