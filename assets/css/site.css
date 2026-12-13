@@ -718,6 +718,46 @@ main section[id] {
 .badge-course p { max-width: 72ch; }
 .badge-course ul { margin-top: 12px; }
 
+/* Certificate links are shared by both language versions. */
+.certificate-group { margin-top: 24px; }
+.certificate-group > h3, .certificate-group > summary {
+  margin: 0 0 12px;
+  font-size: 1.04rem;
+  font-weight: 650;
+}
+
+.certificate-group > summary {
+  padding: 14px 0;
+  border-block: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.certificate-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.certificate-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  gap: 4px 12px;
+  height: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.certificate-link:hover { border-color: var(--ink); }
+.certificate-link:hover .certificate-title { text-decoration: underline; }
+.certificate-title { font-weight: 650; overflow-wrap: anywhere; }
+.certificate-meta { grid-column: 1 / -1; font-size: .84rem; }
+.certificate-format { grid-column: 2; grid-row: 1; font-size: .74rem; }
+
 /* Scientific posters */
 .poster-gallery {
   display: grid;
